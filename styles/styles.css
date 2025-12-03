@@ -1,0 +1,195 @@
+/* === Mirilla / Crosshair === */
+.crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.crosshair-horizontal {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #00ff62;
+  border: 1px solid #000;
+  transform: translateY(-1px);
+}
+
+.crosshair-vertical {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  border: 1px solid #000;
+  transform: translateX(-1px);
+}
+
+.crosshair.aiming .crosshair-horizontal,
+.crosshair.aiming .crosshair-vertical {
+  background: #ff0000;
+  border-color: #ff0000;
+}
+
+/* === Score display === */
+#score-display {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  color: white;
+  font-size: 24px;
+  font-family: Arial, sans-serif;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 15px;
+  border-radius: 5px;
+  z-index: 9998;
+}
+
+/* === Controls info === */
+#controls-info {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 15px;
+  border-radius: 5px;
+  z-index: 9998;
+}
+
+/* === Timer display === */
+#timer-display,
+.timer-display {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 32px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 2px solid #00ff62;
+  z-index: 9998;
+  min-width: 80px;
+  text-align: center;
+  transition: color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+/* Low time (warning) */
+.timer-low {
+  color: #ffaa00;
+}
+
+/* Critical time (urgent) */
+.timer-critical {
+  color: #ff0000;
+  animation: pulse 0.5s infinite;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* === Game Over screen === */
+#game-over {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.game-over-content {
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+  background: rgba(20, 20, 20, 0.95);
+  padding: 50px 80px;
+  border-radius: 20px;
+  border: 3px solid #00ff62;
+  box-shadow: 0 0 30px rgba(0, 255, 98, 0.5);
+  max-width: 92%;
+  box-sizing: border-box;
+}
+
+.game-over-title {
+  font-size: 48px;
+  margin: 0 0 20px 0;
+  color: #00ff62;
+  text-shadow: 0 0 10px rgba(0, 255, 98, 0.8);
+}
+
+.game-over-score {
+  font-size: 36px;
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+/* === Restart button === */
+#restart-btn,
+.restart-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #00ff62, #00cc4e);
+  color: #000;
+  border: none;
+  padding: 15px 40px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 5px 15px rgba(0, 255, 98, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Hover/active states handled in CSS (no JS mouse handlers needed) */
+#restart-btn:hover,
+.restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(0, 255, 98, 0.6);
+}
+
+#restart-btn:active,
+.restart-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 255, 98, 0.35);
+}
+
+/* Small screens - make game over content more compact */
+@media (max-width: 480px) {
+  .game-over-content {
+    padding: 28px 20px;
+    border-radius: 12px;
+  }
+  .game-over-title {
+    font-size: 28px;
+  }
+  .game-over-score {
+    font-size: 22px;
+  }
+  #restart-btn {
+    font-size: 18px;
+    padding: 12px 24px;
+  }
+}
